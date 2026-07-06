@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Intelligence Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Business Intelligence Dashboard</h1>
+        <p>Analyse sales performance, revenue trends and regional insights.</p>
+      </div>
+      <button id="darkModeBtn">🌙 Dark Mode</button>
+    </header>
+
+    <section class="filters">
+      <select id="regionFilter">
+        <option value="all">All Regions</option>
+      </select>
+
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+      </select>
+
+      <select id="monthFilter">
+        <option value="all">All Months</option>
+      </select>
+
+      <button id="resetBtn">Reset Filters</button>
+      <button id="exportBtn">Export CSV</button>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <h3>Total Revenue</h3>
+        <p id="totalRevenue">£0</p>
+      </div>
+      <div class="kpi-card">
+        <h3>Total Profit</h3>
+        <p id="totalProfit">£0</p>
+      </div>
+      <div class="kpi-card">
+        <h3>Units Sold</h3>
+        <p id="unitsSold">0</p>
+      </div>
+      <div class="kpi-card">
+        <h3>Profit Margin</h3>
+        <p id="profitMargin">0%</p>
+      </div>
+    </section>
+
+    <section class="insights">
+      <h2>Key Insights</h2>
+      <ul id="insightList"></ul>
+    </section>
+
+    <section class="charts">
+      <div class="panel">
+        <h2>Revenue by Month</h2>
+        <canvas id="monthlyRevenueChart"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>Revenue by Region</h2>
+        <canvas id="regionChart"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>Sales by Category</h2>
+        <canvas id="categoryChart"></canvas>
+      </div>
+
+      <div class="panel">
+        <h2>Profit by Product</h2>
+        <canvas id="productChart"></canvas>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Sales Records</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Region</th>
+              <th>Category</th>
+              <th>Product</th>
+              <th>Units</th>
+              <th>Revenue</th>
+              <th>Profit</th>
+            </tr>
+          </thead>
+          <tbody id="salesTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
